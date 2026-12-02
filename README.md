@@ -8,7 +8,7 @@ A dip-grid trading bot for make.fun's "Race a tokenized stock trading bot live f
 
 One-minute bars are mostly noise while a full round trip costs about 42 bps, so the bot never chases wiggles: it works a grid of $100 lots per asset, up to five lots each, and only buys an asset that is actually moving (60-bar range at least 40 bps) when the close sits at least 30 bps below its trailing 30-bar high, or when a flat asset wakes up (+10 bps over 12 bars). Each lot is sold on its own fill price: +180 bps to take the bounce, -150 bps to cut a leg that keeps falling.
 
-Local dev-window result (kit's frozen 24h window, 1 Dec 04:00-2 Dec 04:00 UTC, faithful replay with the kit's fee/slippage/impact model, run twice): **+$15.53 net PnL, 44 trades, 1.07% max drawdown**, deterministic (identical replies both runs). The same bot also ends positive on the previous day's window (30 Nov 04:00-1 Dec 04:00 UTC, from the 1 Dec kit): **+$8.59, 64 trades, 1.63% max drawdown**, so the result is not a single-window fluke.
+Local dev-window result (kit's frozen 24h window, 1 Dec 04:00-2 Dec 04:00 UTC, official `grade-local`, run twice): **+$15.02 net PnL, 44 trades, 0 rejected, 1.12% max drawdown**, deterministic (identical action logs both runs); at 2x fees still +$9.59. Per symbol: NVDAX +$12.46 (25 trades), TSLAX +$7.03 (11), QQQX -$2.71 (5), SPYX -$1.76 (3). The same bot also ends positive on the previous day's window (30 Nov 04:00-1 Dec 04:00 UTC, from the 1 Dec kit, faithful replay): **+$8.59, 64 trades, 1.63% max drawdown**, so the result is not a single-window fluke.
 
 ## Run it
 
